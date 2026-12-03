@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Architecture of Us</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <section class="floorplan-page">
+
+        <header class="plan-header">
+            <div>
+                <p class="eyebrow">PROJECT 001 / PERSONAL</p>
+                <h1>The Architecture of Us.</h1>
+            </div>
+            <p class="plan-number">DRAWING NO. 01</p>
+        </header>
+
+        <div class="plan-instructions">
+            <p>A HOME BUILT FROM MEMORIES.</p>
+            <p>SELECT A SPACE TO EXPLORE ↘</p>
+        </div>
+
+        
+<div class="floorplan-container">
+
+<svg viewBox="0 0 700 560"
+     xmlns="http://www.w3.org/2000/svg">
+
+    <g class="walls">
+        <path d="M40 70 H660 V510 H215 V350 H40 Z"/>
+        <path d="M215 70 V350"/>
+        <path d="M485 70 V510"/>
+        <path d="M215 350 H485"/>
+        <path d="M485 250 H660"/>
+    </g>
+
+    <g class="doors">
+        <path d="M40 280 L95 280"/>
+        <path d="M95 280 A55 55 0 0 1 40 335" class="door-arc"/>
+
+        <path d="M215 155 L270 155"/>
+        <path d="M270 155 A55 55 0 0 1 215 210" class="door-arc"/>
+    </g>
+
+    <g class="windows">
+        <path d="M300 70 H380"/>
+        <path d="M300 64 H380"/>
+        <path d="M300 76 H380"/>
+
+        <path d="M660 290 V370"/>
+        <path d="M654 290 V370"/>
+        <path d="M666 290 V370"/>
+    </g>
+
+    <g class="furniture">
+        <rect x="270" y="245" width="120" height="48" rx="3"/>
+        <path d="M280 245 V293 M380 245 V293"/>
+
+        <rect x="305" y="175" width="65" height="35" rx="2"/>
+
+        <rect x="515" y="90" width="110" height="30"/>
+        <path d="M535 90 V120 M555 90 V120 M575 90 V120 M595 90 V120"/>
+
+        <rect x="520" y="375" width="100" height="30" rx="2"/>
+
+        <circle cx="350" cy="425" r="22"/>
+        <circle cx="350" cy="425" r="4"/>
+    </g>
+
+    <g class="room-label">
+        <text x="127" y="260">01</text>
+        <text x="127" y="285">THE ENTRANCE</text>
+
+        <text x="350" y="145">02</text>
+        <text x="350" y="165">THE LIVING ROOM</text>
+
+        <text x="572" y="145">03</text>
+        <text x="572" y="170">THE LIBRARY</text>
+
+        <text x="572" y="325">04</text>
+        <text x="572" y="350">THE WINDOW ROOM</text>
+
+        <text x="350" y="480">05</text>
+        <text x="350" y="500">THE TERRACE</text>
+    </g>
+    
+<!-- DIMENSION LINES -->
+<g class="dimensions">
+
+    <!-- Top horizontal dimension -->
+    <path d="M40 45 H660"/>
+    <path d="M40 40 V50 M660 40 V50"/>
+    <text x="350" y="37">620</text>
+
+    <!-- Left vertical dimension -->
+    <path d="M20 70 V510"/>
+    <path d="M15 70 H25 M15 510 H25"/>
+    <text x="12" y="290"
+          transform="rotate(-90 12 290)">440</text>
+
+    <!-- Bottom dimension -->
+    <path d="M215 530 H660"/>
+    <path d="M215 525 V535 M660 525 V535"/>
+    <text x="437" y="545">445</text>
+
+</g>
+
+    <g class="north-arrow">
+        <text x="620" y="35">N</text>
+        <path d="M620 45 L620 65"/>
+        <path d="M615 52 L620 45 L625 52"/>
+    </g>
+    <g class="room-areas">
+        <rect class="room" x="40" y="70" width="175" height="280" data-room="entrance"/>
+        <rect class="room" x="215" y="70" width="270" height="280" data-room="living"/>
+        <rect class="room" x="485" y="70" width="175" height="180" data-room="library"/>
+        <rect class="room" x="485" y="250" width="175" height="260" data-room="window"/>
+        <rect class="room terrace" x="215" y="350" width="270" height="160" data-room="terrace"/>
+    </g>
+
+</svg>
+
+</div>
+
+
+        <footer class="plan-footer">
+            <span>CONCEPTUAL FLOOR PLAN</span>
+            <span>1 : NOT TO SCALE</span>
+        </footer>
+
+<div class="title-block">
+
+    <div class="title-block-main">
+        <p>PROJECT TITLE</p>
+        <h2>The Architecture of Us.</h2>
+        <span>A study of love, memories and everything ahead.</span>
+    </div>
+
+    <div class="title-block-data">
+        <div>
+            <small>PROJECT NO.</small>
+            <p>001</p>
+        </div>
+
+        <div>
+            <small>DRAWING NO.</small>
+            <p>A-01</p>
+        </div>
+
+        <div>
+            <small>REVISION</small>
+            <p>01</p>
+        </div>
+
+        <div>
+            <small>DESIGNED BY</small>
+            <p>ME, FOR YOU</p>
+        </div>
+    </div>
+
+</div>
+
+        
+<!-- FULL SCREEN ROOM EXPERIENCE -->
+
+<section id="room-experience" class="room-experience">
+
+    <header class="experience-header">
+        <span>THE ARCHITECTURE OF US.</span>
+        <button id="close-room">← BACK TO FLOOR PLAN</button>
+    </header>
+
+    <main class="experience-content">
+
+        <div class="experience-left">
+            <p id="experience-number" class="eyebrow"></p>
+
+            <h1 id="experience-title"></h1>
+
+            <div class="experience-line"></div>
+
+            <p id="experience-description"></p>
+        </div>
+
+        <div class="experience-right">
+
+            <div class="memory-frame">
+                <div class="memory-placeholder">
+                    <span>MEMORY / 001</span>
+                    <p id="memory-caption">A SPACE RESERVED FOR US.</p>
+                    <small>PHOTOGRAPH TO BE ADDED</small>
+                </div>
+            </div>
+
+            <p class="image-note">
+                A LITTLE PIECE OF OUR STORY.
+            </p>
+
+        </div>
+
+    </main>
+
+    <footer class="experience-footer">
+        <span>PERSONAL PROJECT · 001</span>
+        <span>DESIGNED WITH LOVE</span>
+    </footer>
+
+</section>
+
+
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
