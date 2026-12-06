@@ -1,4 +1,3 @@
-
 // =====================================
 // 1. ARCHITECTURAL DRAWING ANIMATION
 // =====================================
@@ -21,58 +20,55 @@ wallPaths.forEach((path, index) => {
 // =====================================
 
 
+
 const rooms = {
 
-    
-entrance: {
-    number: "SPACE 01 / THE FIRST DATE",
-    title: "Where It Started.",
-    description:
-        "Our first date at Aduwa Coffee. I still think those coffees were almost too pretty to drink. It was such a simple little date, but I remember how nice it felt sitting there with you. Funny how a couple of coffees can end up meaning so much.",
-    caption: "OUR FIRST COFFEES TOGETHER.",
-    image: "assets/entrance.jpg"
-},
-
-living: {
-    number: "SPACE 02 / OUR SECOND DATE",
-    title: "A Little Piece of Patan.",
-    description:
-        "Roaming around Patan together, making our own little Judy and Nick figurines for each other. I don't know what I love more — the fact that we made them for each other or that we now have these tiny little versions of us taking home a memory of that day.",
-    caption: "JUDY, NICK AND US.",
-    image: "assets/living.jpg"
-},
-
-
-    library: {
-        number: "SPACE 03 / MY FAVOURITE",
-        title: "My Favourite Picture.",
+    entrance: {
+        number: "SPACE 01 / THE FIRST DATE",
+        title: "Where It Started.",
         description:
-            "I don't think you realise how much I love this picture of you. I could look at it a hundred times and still stop to admire it. There's just something about this picture that makes me smile every single time.",
-        caption: "I NEVER GET TIRED OF THIS ONE.",
-        image: "assets/library.jpg"
+            "Aduwa coffee wala date and KGH ko exhibition still feels like a dream to me, even today. Estooo darako thye ma. Ke huney ho, will I mess up, will I do something wrong, kei hola naramro jasto. Then maile sochya bhanda completely different gari the date worked out. It was perfect. Hehe I still cherish the memory of you holding my arms mid way jaani belaa.",
+        caption: "OUR FIRST COFFEES TOGETHER.",
+        image: "assets/entrance.jpg"
+    },
+
+    living: {
+        number: "SPACE 02 / OUR SECOND DATE",
+        title: "Judy, Nick & Us.",
+        description:
+            "Ma fattu, second date ma ni darako. Ke huni ho ke huni ho bhanera. I really wanted to spend time with you tyo din in a way timi ni awkward nabhai ra date ni forced nalagne gari. So the best option was to do an activity together hehe. Malai tyo figurine banauda, timilai jiskayera, photo khichera, khayera, kaile 4 hours bityo thahani paaina alikati ni. Easily my favorite date because khai I really think tespachi hami aile jati close bhayauu hehe.",
+        caption: "OUR LITTLE PATAN ADVENTURE.",
+        image: "assets/living.jpg"
     },
 
     window: {
-        number: "SPACE 04 / A LITTLE REMINDER",
-        title: "A Little Piece of You.",
+        number: "SPACE 03 / A LITTLE REMINDER",
+        title: "A Little Reminder.",
         description:
-            "There's a picture of you that I carry around in my wallet. It's a small thing, really, but I like having a little reminder of you with me. Especially on days when I can't be with you.",
-        caption: "ALWAYS CLOSE, EVEN FROM FAR AWAY.",
+            "Timi ta mero wallet mai chau hehe. I know it's just a picture, but ma wallet nabokne manche wallet bokne bhako chu because you are in it. Aile when we're not in the same place, alikati bhayeni closeness feel bhako matters a lottt to me. It's a small thing, tara it makes me happy, and weirdly closer to you.",
+        caption: "CARRYING YOU WITH ME.",
         image: "assets/window.jpg"
+    },
+
+    library: {
+        number: "SPACE 04 / MY FAVOURITE",
+        title: "This One.",
+        description:
+            "I really, really love this picture of you. I don't even know what it is about this one, but I can look at it so many times and never get bored. You look so pretty. That's it. That's the message. Mero mayalu prettiest hehe. Proud dibipagluu.",
+        caption: "MY FAVOURITE PICTURE OF YOU.",
+        image: "assets/library.jpg"
     },
 
     terrace: {
         number: "SPACE 05 / THE FUTURE",
-        title: "To Be Continued.",
+        title: "More To Come.",
         description:
-            "We've only been doing this for six months, and there's still so much we haven't done together. More dates, more places, more pictures and more memories. I can't wait for all of it.",
-        caption: "THERE'S STILL SO MUCH AHEAD.",
+            "Six months matra bhayo, and look at how many memories we already have. Ajhai kati dates ma janu cha, kati thau ghumna cha, kati random kura garnu cha, kati photos khichnu cha. I hope we get to do all of it together. And a whole lot more. So yo section chainey khaali, to look forward to us and creating more amazing memories together.",
+        caption: "AJHAI TA DHERAI BAKI CHA.",
         image: null
     }
 
 };
-
-
 
 // =====================================
 // 3. PREPARE THE MEMORY IMAGE
@@ -153,4 +149,41 @@ document.getElementById("close-room").addEventListener("click", () => {
 
     experience.classList.remove("active");
 
+});
+
+// SECRET BIRTHDAY LETTER
+
+const openLetterButton = document.getElementById("open-letter");
+const closeLetterButton = document.getElementById("close-letter");
+const birthdayLetter = document.getElementById("birthday-letter");
+
+openLetterButton.addEventListener("click", () => {
+    birthdayLetter.classList.add("active");
+});
+
+closeLetterButton.addEventListener("click", () => {
+    birthdayLetter.classList.remove("active");
+});
+
+/* LETTER HEADING TYPING EFFECT */
+
+const letterHeading = document.getElementById("letter-heading");
+const headingText = "One last thing...";
+
+let typingTimer;
+
+openLetterButton.addEventListener("click", () => {
+    clearInterval(typingTimer);
+    letterHeading.textContent = "";
+
+    let index = 0;
+
+    typingTimer = setInterval(() => {
+        letterHeading.textContent += headingText[index];
+        index++;
+
+        if (index >= headingText.length) {
+            clearInterval(typingTimer);
+        }
+    }, 100);
 });

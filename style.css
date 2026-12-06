@@ -556,3 +556,285 @@ svg {
     object-fit: cover;
     display: none;
 }
+
+/* SECRET BIRTHDAY LETTER */
+
+.birthday-letter {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: flex;
+    flex-direction: column;
+
+    background: #F1EBDD;
+    padding: 30px 5%;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.birthday-letter.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.letter-header,
+.letter-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.letter-header button {
+    background: none;
+    border: none;
+    font: inherit;
+    color: #383831;
+    cursor: pointer;
+}
+
+.letter-paper {
+    width: 100%;
+    max-width: 680px;
+    margin: auto;
+    padding: 50px 20px;
+}
+
+.letter-paper h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: normal;
+    color: #383831;
+}
+
+.letter-divider {
+    width: 60px;
+    height: 1px;
+    background: #A66F62;
+    margin: 25px 0;
+}
+
+.letter-body {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    line-height: 1.9;
+    color: #383831;
+}
+
+.letter-signoff {
+    margin-top: 35px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: #A66F62;
+}
+
+.letter-footer {
+    padding-top: 20px;
+    border-top: 1px solid #B7A895;
+}
+
+/* SECRET LETTER BUTTON */
+
+.plan-header {
+    position: relative;
+}
+
+.secret-letter-trigger {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+
+    background: transparent;
+    border: 1px solid #B7A895;
+    color: #383831;
+
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.secret-letter-trigger:hover {
+    background: #383831;
+    color: #F1EBDD;
+    border-color: #383831;
+}
+
+.letter-icon {
+    font-size: 17px;
+}
+
+/* LETTER PAPER EFFECT */
+
+.letter-paper {
+    position: relative;
+    background: rgba(255, 253, 247, 0.55);
+    border: 1px solid rgba(183, 168, 149, 0.5);
+    box-shadow: 0 12px 35px rgba(56, 56, 49, 0.07);
+    padding: 55px 60px;
+}
+
+/* Subtle paper texture */
+.letter-paper::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.15;
+    background-image: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 3px,
+        rgba(183, 168, 149, 0.12) 4px
+    );
+}
+
+.letter-paper > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Letter entrance animation */
+.birthday-letter.active .letter-paper {
+    animation: letterAppear 0.8s ease both;
+}
+
+@keyframes letterAppear {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 600px) {
+    .letter-paper {
+        padding: 35px 24px;
+    }
+
+    .letter-body {
+        font-size: 15px;
+    }
+}
+
+/* LITTLE HEART SEAL */
+
+.wax-seal {
+    width: 48px;
+    height: 48px;
+    margin-top: 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: #A66F62;
+    color: #F1EBDD;
+
+    font-size: 20px;
+    box-shadow:
+        0 3px 8px rgba(56, 56, 49, 0.15),
+        inset 0 1px 3px rgba(255, 255, 255, 0.2);
+
+    transform: rotate(-12deg);
+    transition: transform 0.3s ease;
+}
+
+.wax-seal:hover {
+    transform: rotate(0deg) scale(1.08);
+}
+
+/* LETTER DATE */
+
+.letter-date {
+    text-align: right;
+    margin-top: -25px;
+    margin-bottom: 45px;
+
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #A66F62;
+}
+
+/* MAKE THE LETTER FIT THE SCREEN */
+
+.birthday-letter {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.letter-header,
+.letter-footer {
+    flex-shrink: 0;
+}
+
+.letter-paper {
+    width: 100%;
+    max-width: 680px;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    box-sizing: border-box;
+    margin: 20px auto;
+    padding: 35px 45px;
+    scrollbar-width: thin;
+    scrollbar-color: #B7A895 transparent;
+}
+
+.letter-body {
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.letter-paper h1 {
+    font-size: 36px;
+}
+
+.letter-divider {
+    margin: 18px 0;
+}
+
+.letter-signoff {
+    margin-top: 25px;
+}
+
+.wax-seal {
+    margin-top: 20px;
+}
+
+@media (max-width: 600px) {
+    .birthday-letter {
+        padding: 18px 16px;
+    }
+
+    .letter-paper {
+        padding: 28px 22px;
+    }
+
+    .letter-body {
+        font-size: 14px;
+        line-height: 1.75;
+    }
+
+    .letter-paper h1 {
+        font-size: 30px;
+    }
+}
